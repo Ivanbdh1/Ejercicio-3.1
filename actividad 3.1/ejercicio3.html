@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 3 - Drag and Drop</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .instrucciones {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .instrucciones h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .instrucciones p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .elemento-arrastrable {
+            width: 150px;
+            height: 80px;
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            text-align: center;
+            line-height: 80px;
+            border-radius: 8px;
+            cursor: move;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .elemento-arrastrable:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .elemento-arrastrable.arrastrando {
+            opacity: 0.5;
+            transform: rotate(5deg);
+        }
+
+        .consola-simulada {
+            background: #1e1e1e;
+            color: #4CAF50;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            width: 600px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .consola-simulada .mensaje {
+            margin: 5px 0;
+        }
+
+        .consola-simulada .timestamp {
+            color: #888;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="instrucciones">
+        <h2>Ejercicio 3: Drag and Drop</h2>
+        <p><strong>Instrucciones:</strong> Arrastra el elemento verde por la pantalla. Observa la consola simulada para ver los eventos que se disparan.</p>
+        <ul>
+            <li><strong>ondragstart:</strong> Se ejecuta cuando comienzas a arrastrar el elemento (al hacer clic y mantener presionado).</li>
+            <li><strong>ondragend:</strong> Se ejecuta cuando sueltas el elemento después de arrastrarlo.</li>
+        </ul>
+        <p><em>Abre también la consola del navegador (F12) para ver los mensajes originales.</em></p>
+    </div>
+
+    <div class="elemento-arrastrable" 
+         draggable="true"
+         id="elementoArrastrable">
+        Arrástrame
+    </div>
+
+    <div class="consola-simulada" id="consola">
+        <div class="mensaje">
+            <span class="timestamp">[Sistema]</span>
+            Consola lista. Arrastra el elemento para ver los eventos.
+        </div>
+    </div>
+
+    <script>
+        const elemento = document.getElementById('elementoArrastrable');
+        const consola = document.getElementById('consola');
+        
+        function agregarMensajeConsola(mensaje) {
+            const ahora = new Date();
+            const timestamp = ahora.toLocaleTimeString('es-ES');
+            consola.innerHTML += `
+                <div class="mensaje">
+                    <span class="timestamp">[${timestamp}]</span>${mensaje}
+                </div>
+            `;
+        }
+
+        // Evento ondragstart: se activa cuando comienza el arrastre
+        elemento.ondragstart = function(event) {
+            console.log('🟢 Empezó el drag');
+            agregarMensajeConsola('🟢 Empezó el drag - El usuario ha comenzado a arrastrar el elemento');
+            elemento.classList.add('arrastrando');
+        };
+
+        // Evento ondragend: se activa cuando el usuario suelta el elemento
+        elemento.ondragend = function(event) {
+            console.log('🔴 Se soltó el elemento');
+            agregarMensajeConsola('🔴 Se soltó el elemento - El usuario ha soltado el elemento en la posición final');
+            elemento.classList.remove('arrastrando');
+        };
+
+        // Eventos adicionales para mostrar más información
+        elemento.ondrag = function(event) {
+            // Este evento se dispara continuamente mientras se arrastra
+            // No lo mostramos en consola para no saturar
+        };
+    </script>
+</body>
+</html>

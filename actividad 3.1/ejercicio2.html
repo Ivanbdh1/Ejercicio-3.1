@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2 - Progress Bar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .contenedor {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        p {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        progress {
+            width: 400px;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        progress::-webkit-progress-bar {
+            background-color: #e0e0e0;
+            border-radius: 15px;
+        }
+
+        progress::-webkit-progress-value {
+            background: linear-gradient(90deg, #4CAF50 0%, #45a049 100%);
+            border-radius: 15px;
+            transition: width 0.3s ease;
+        }
+
+        progress::-moz-progress-bar {
+            background: linear-gradient(90deg, #4CAF50 0%, #45a049 100%);
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <p>Cargando Archivo... <progress id="barra" value="0" max="100">0%</progress></p>
+    </div>
+
+    <script>
+        const barra = document.getElementById('barra');
+        
+        // Simulación de avance
+        let progreso = 0;
+        const intervalo = setInterval(() => {
+            progreso += 10;
+            barra.value = progreso;
+            barra.textContent = progreso + '%';
+            
+            // Modificación: cuando llega al 100%, reinicia desde 0
+            if (progreso >= 100) {
+                progreso = 0;
+            }
+        }, 500);
+    </script>
+</body>
+</html>
